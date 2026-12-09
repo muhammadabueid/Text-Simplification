@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+ai/data/processed/
+backend/models/simplifier_ckpt/
+reports/eval_*.json
+reports/samples_*.csv
+.pytest_cache/
+

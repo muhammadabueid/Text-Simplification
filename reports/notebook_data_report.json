@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "sheet": "Dataset",
+  "source_column": "Original Text (source)",
+  "target_column": "Simplified Text (target)",
+  "original_rows": 123862,
+  "dropped_missing": 12,
+  "dropped_mojibake": 6542,
+  "duplicate_source_target_pairs": 4,
+  "conflicting_source_groups": 8046,
+  "dropped_conflicting_source_records": 19691,
+  "dropped_target_overlap_records": 2451,
+  "valid_records": 95162,
+  "final_training_size": 78051,
+  "final_validation_size": 8656,
+  "final_test_size": 8455,
+  "source_overlap_train_val": 0,
+  "source_overlap_train_test": 0,
+  "source_overlap_validation_test": 0,
+  "no_source_overlap": true
+}

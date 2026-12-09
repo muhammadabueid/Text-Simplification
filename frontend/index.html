@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07101f">
+
+    <title>SimpleText | AI Text Simplification</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <section class="auth-screen" id="loginScreen">
+        <div class="auth-ambient auth-ambient-one"></div>
+        <div class="auth-ambient auth-ambient-two"></div>
+        <div class="auth-grain"></div>
+
+        <div class="auth-topbar">
+            <a class="auth-brand" href="#" aria-label="SimpleText">
+                <span class="auth-brand-mark">S</span>
+                <span>Simple<span>Text</span></span>
+            </a>
+
+            <button class="auth-language" id="authLanguageBtn" type="button">
+                <span>文</span>
+                <span id="authLanguageLabel">العربية</span>
+            </button>
+        </div>
+
+        <div class="auth-layout">
+
+            <div class="auth-showcase">
+
+                <div class="auth-eyebrow">
+                    <span class="auth-eyebrow-dot"></span>
+                    <span data-auth-en="A CLEARER WAY TO READ" data-auth-ar="طريقة أوضح للقراءة">
+                        A CLEARER WAY TO READ
+                    </span>
+                </div>
+
+                <h1>
+                    <span data-auth-en="Complex text." data-auth-ar="النصوص المعقدة.">
+                        Complex text.
+                    </span>
+
+                    <strong data-auth-en="Made simple." data-auth-ar="تصبح أسهل.">
+                        Made simple.
+                    </strong>
+                </h1>
+
+                <p
+                    data-auth-en="Understand English with more confidence. Let SimpleText turn difficult sentences into clearer, reader-friendly language."
+                    data-auth-ar="افهم اللغة الإنجليزية بثقة أكبر. يساعدك SimpleText على تحويل الجمل الصعبة إلى لغة أوضح وأسهل في القراءة."
+                >
+                    Understand English with more confidence. Let SimpleText turn difficult sentences into clearer, reader-friendly language.
+                </p>
+
+                <div class="auth-benefits">
+                    <div>
+                        <span>✦</span>
+                        <span data-auth-en="AI-powered simplification" data-auth-ar="تبسيط النصوص بالذكاء الاصطناعي">
+                            AI-powered simplification
+                        </span>
+                    </div>
+
+                    <div>
+                        <span>↗</span>
+                        <span data-auth-en="Clear and accessible language" data-auth-ar="لغة واضحة وسهلة الفهم">
+                            Clear and accessible language
+                        </span>
+                    </div>
+
+                    <div>
+                        <span>⌁</span>
+                        <span data-auth-en="Designed for every reader" data-auth-ar="مصمم لمساعدة جميع القراء">
+                            Designed for every reader
+                        </span>
+                    </div>
+                </div>
+
+                <div class="auth-lamp-scene" aria-hidden="true">
+                    <div class="lamp-halo"></div>
+                    <div class="lamp-shade"></div>
+                    <div class="lamp-neck"></div>
+                    <div class="lamp-joint"></div>
+                    <div class="lamp-arm"></div>
+                    <div class="lamp-base"></div>
+                    <div class="lamp-light"></div>
+                    <div class="lamp-floor"></div>
+                    <div class="lamp-book book-one"></div>
+                    <div class="lamp-book book-two"></div>
+                </div>
+
+                <div class="auth-showcase-caption">
+                    <span class="caption-line"></span>
+                    <span data-auth-en="READ. UNDERSTAND. GROW." data-auth-ar="اقرأ. افهم. تطور.">
+                        READ. UNDERSTAND. GROW.
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="auth-form-wrap">
+
+                <div class="auth-card">
+                    <div class="auth-card-glow"></div>
+
+                    <div class="auth-card-content">
+
+                        <div class="auth-card-brand">
+                            <span class="auth-mini-mark">S</span>
+                            <span>SimpleText</span>
+                        </div>
+
+                        <div class="auth-heading">
+                            <span
+                                class="auth-kicker"
+                                data-auth-en="WELCOME TO SIMPLETEXT"
+                                data-auth-ar="مرحبًا بك في SIMPLETEXT"
+                            >
+                                WELCOME TO SIMPLETEXT
+                            </span>
+
+                            <h2 id="authTitle">Welcome back</h2>
+
+                            <p id="authSubtitle">
+                                Sign in to continue to your workspace.
+                            </p>
+                        </div>
+
+
+                        <!-- LOGIN / SIGNUP TABS -->
+                        <div class="auth-tabs" role="tablist" aria-label="Account access">
+
+                            <button
+                                class="auth-tab active"
+                                id="loginTab"
+                                type="button"
+                                role="tab"
+                                aria-selected="true"
+                                data-auth-en="Sign In"
+                                data-auth-ar="تسجيل الدخول"
+                            >
+                                Sign In
+                            </button>
+
+                            <button
+                                class="auth-tab"
+                                id="signupTab"
+                                type="button"
+                                role="tab"
+                                aria-selected="false"
+                                data-auth-en="Create Account"
+                                data-auth-ar="إنشاء حساب"
+                            >
+                                Create Account
+                            </button>
+
+                        </div>
+
+
+                        <!-- AUTH FORM -->
+                        <form id="authForm" class="auth-form">
+
+                            <!-- NAME -->
+                            <div class="auth-field" id="nameField" hidden>
+
+                                <label
+                                    for="authName"
+                                    data-auth-en="Full name"
+                                    data-auth-ar="الاسم الكامل"
+                                >
+                                    Full name
+                                </label>
+
+                                <div class="auth-input-wrap">
+                                    <span class="auth-input-icon">◉</span>
+
+                                    <input
+                                        id="authName"
+                                        type="text"
+                                        autocomplete="name"
+                                        placeholder="Your name"
+                                        data-auth-placeholder-en="Your name"
+                                        data-auth-placeholder-ar="اكتب اسمك"
+                                    >
+                                </div>
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+                            <div class="auth-field">
+
+                                <label
+                                    for="authEmail"
+                                    data-auth-en="Email address"
+                                    data-auth-ar="البريد الإلكتروني"
+                                >
+                                    Email address
+                                </label>
+
+                                <div class="auth-input-wrap">
+                                    <span class="auth-input-icon">✉</span>
+
+                                    <input
+                                        id="authEmail"
+                                        type="email"
+                                        autocomplete="email"
+                                        required
+                                        placeholder="name@example.com"
+                                    >
+                                </div>
+
+                            </div>
+
+
+                            <!-- PASSWORD -->
+                            <div class="auth-field">
+
+                                <div class="auth-label-row">
+
+                                    <label
+                                        for="authPassword"
+                                        data-auth-en="Password"
+                                        data-auth-ar="كلمة المرور"
+                                    >
+                                        Password
+                                    </label>
+
+                                    <button
+                                        type="button"
+                                        class="auth-forgot"
+                                        id="forgotPassword"
+                                        data-auth-en="Forgot password?"
+                                        data-auth-ar="نسيت كلمة المرور؟"
+                                    >
+                                        Forgot password?
+                                    </button>
+
+                                </div>
+
+                                <div class="auth-input-wrap">
+
+                                    <span class="auth-input-icon">▣</span>
+
+                                    <input
+                                        id="authPassword"
+                                        type="password"
+                                        autocomplete="current-password"
+                                        required
+                                        minlength="6"
+                                        placeholder="Enter your password"
+                                    >
+
+                                    <button
+                                        class="auth-show-password"
+                                        id="togglePassword"
+                                        type="button"
+                                        aria-label="Show password"
+                                    >
+                                        ◉
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- REMEMBER ME -->
+                            <div class="auth-options" id="rememberRow">
+
+                                <label class="auth-remember">
+                                    <input type="checkbox" id="rememberMe">
+
+                                    <span
+                                        data-auth-en="Remember me"
+                                        data-auth-ar="تذكرني"
+                                    >
+                                        Remember me
+                                    </span>
+                                </label>
+
+                                <span class="auth-secure">
+                                    <span>●</span>
+
+                                    <span
+                                        data-auth-en="Secure access"
+                                        data-auth-ar="دخول آمن"
+                                    >
+                                        Secure access
+                                    </span>
+                                </span>
+
+                            </div>
+
+
+                            <!-- SUBMIT -->
+                            <button
+                                class="auth-submit"
+                                id="authSubmit"
+                                type="submit"
+                            >
+                                <span id="authSubmitText">Sign In</span>
+                                <span class="auth-submit-arrow">↗</span>
+                            </button>
+
+
+                            <!-- FEEDBACK -->
+                            <p
+                                class="auth-feedback"
+                                id="authFeedback"
+                                role="status"
+                                aria-live="polite"
+                                hidden
+                            ></p>
+
+                        </form>
+
+
+                        <div class="auth-divider">
+                            <span
+                                data-auth-en="A simpler reading experience"
+                                data-auth-ar="تجربة قراءة أكثر سهولة"
+                            >
+                                A simpler reading experience
+                            </span>
+                        </div>
+
+                        <p
+                            class="auth-legal"
+                            data-auth-en="By continuing, you agree to use SimpleText responsibly."
+                            data-auth-ar="بالمتابعة، أنت توافق على استخدام SimpleText بشكل مسؤول."
+                        >
+                            By continuing, you agree to use SimpleText responsibly.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <div class="auth-bottom-note">
+                    <span class="auth-bottom-dot"></span>
+
+                    <span
+                        data-auth-en="Your space for clearer understanding"
+                        data-auth-ar="مساحتك لفهم أوضح"
+                    >
+                        Your space for clearer understanding
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <div id="siteContent" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="#home" class="sidebar-brand">
+
+                <div class="sidebar-logo">S</div>
+
+                <div class="sidebar-brand-text">
+                    <strong>Simple<span>Text</span></strong>
+                    <small>AI SIMPLIFICATION</small>
+                </div>
+
+            </a>
+
+
+            <div class="sidebar-section-title" data-i18n="menuTitle">
+                WORKSPACE
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <a href="#home" class="sidebar-link active">
+                    <span class="sidebar-icon">▦</span>
+                    <span data-i18n="dashboard">Dashboard</span>
+                </a>
+
+                <a href="#workspace" class="sidebar-link">
+                    <span class="sidebar-icon">✧</span>
+                    <span data-i18n="simplifier">Text Simplifier</span>
+                </a>
+
+                <a href="#how-it-works" class="sidebar-link">
+                    <span class="sidebar-icon">◷</span>
+                    <span data-i18n="howLink">How It Works</span>
+                </a>
+
+                <a href="#about" class="sidebar-link">
+                    <span class="sidebar-icon">ⓘ</span>
+                    <span data-i18n="aboutLink">About Project</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-model-card">
+
+                    <div class="model-status">
+                        <span class="model-status-dot"></span>
+                        <span data-i18n="modelStatus">MODEL INFORMATION</span>
+                    </div>
+
+                    <strong>FLAN-T5</strong>
+
+                    <small data-i18n="modelDescription">
+                        Sequence-to-Sequence NLP
+                    </small>
+
+                </div>
+
+
+                <div class="sidebar-footer">
+                    <span class="sidebar-footer-icon">✦</span>
+                    <span>SimpleText v1.0</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+
+            <a href="#" class="logo">
+
+                <div class="logo-icon">
+                    <i class="logo-symbol">S</i>
+                </div>
+
+                <span>Simple<span class="logo-highlight">Text</span></span>
+
+            </a>
+
+
+            <nav class="nav-links">
+                <a href="#home" data-i18n="navHome">Home</a>
+                <a href="#how-it-works" data-i18n="navHow">How It Works</a>
+                <a href="#about" data-i18n="navAbout">About</a>
+            </nav>
+
+
+            <div class="nav-actions">
+
+                <button class="language-btn" id="languageBtn">
+                    <span>ع</span>
+                    <span data-i18n="language">العربية</span>
+                </button>
+
+                <a href="#workspace" class="nav-cta" data-i18n="getStarted">
+                    Get Started
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+
+            <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">
+                ☰
+            </button>
+
+        </header>
+
+
+        <main>
+
+            <!-- HERO -->
+            <section class="hero" id="home">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span data-i18n="heroBadge">AI-Powered Text Simplification</span>
+                    </div>
+
+
+                    <h1 data-i18n="heroTitle">
+                        Understand More.
+                        <span>Simplify Everything.</span>
+                    </h1>
+
+
+                    <p class="hero-description" data-i18n="heroDescription">
+                        Make complex English texts easier to understand.
+                        Transform difficult sentences into clear, simple language
+                        while preserving their original meaning.
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="#workspace" class="primary-btn">
+                            <span data-i18n="startNow">Start Simplifying</span>
+                            <span>→</span>
+                        </a>
+
+                        <a href="#how-it-works" class="secondary-btn" data-i18n="learnMore">
+                            Learn More
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-features">
+
+                        <div>
+                            <span class="feature-check">✓</span>
+                            <span data-i18n="feature1">Easy to use</span>
+                        </div>
+
+                        <div>
+                            <span class="feature-check">✓</span>
+                            <span data-i18n="feature2">Meaning preservation</span>
+                        </div>
+
+                        <div>
+                            <span class="feature-check">✓</span>
+                            <span data-i18n="feature3">Reader-friendly</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual">
+
+                    <div class="visual-glow"></div>
+
+
+                    <div class="floating-card card-top">
+
+                        <span class="floating-icon">✦</span>
+
+                        <div>
+                            <strong data-i18n="smartAI">Smart AI</strong>
+                            <small data-i18n="smartDesc">Simpler language</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="preview-card">
+
+                        <div class="preview-header">
+
+                            <div class="preview-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <span data-i18n="previewTitle">Text Transformation</span>
+
+                        </div>
+
+
+                        <div class="preview-content">
+
+                            <div class="preview-label">
+                                <span class="label-dot original-dot"></span>
+                                <span data-i18n="originalText">Original Text</span>
+                            </div>
+
+                            <p data-i18n="previewOriginal">
+                                The implementation of innovative methodologies
+                                facilitates substantial improvements.
+                            </p>
+
+
+                            <div class="preview-divider">
+                                <span>↓</span>
+                            </div>
+
+
+                            <div class="preview-label">
+                                <span class="label-dot simplified-dot"></span>
+                                <span data-i18n="simplifiedText">Simplified Text</span>
+                            </div>
+
+                            <p class="simplified-preview" data-i18n="previewSimple">
+                                Using new methods helps make things much better.
+                            </p>
+
+                        </div>
+
+
+                        <div class="preview-footer">
+                            <span>✦</span>
+                            <span data-i18n="previewFooter">Designed for better understanding</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card card-bottom">
+
+                        <div class="success-icon">✓</div>
+
+                        <div>
+                            <strong data-i18n="clearText">Clear Text</strong>
+                            <small data-i18n="clearDesc">Easier to understand</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WORKSPACE -->
+            <section class="workspace-section" id="workspace">
+
+                <div class="section-heading">
+
+                    <span class="section-tag" data-i18n="workspaceTag">
+                        YOUR WORKSPACE
+                    </span>
+
+                    <h2 data-i18n="workspaceTitle">
+                        Make Your Text <span>Simple.</span>
+                    </h2>
+
+                    <p data-i18n="workspaceDescription">
+                        Enter your English text and let our AI assistant
+                        help make it easier to understand.
+                    </p>
+
+                </div>
+
+
+                <div class="workspace-card">
+
+                    <div class="workspace-top">
+
+                        <div>
+
+                            <div class="workspace-title">
+                                <span class="workspace-icon">✦</span>
+                                <h3 data-i18n="editorTitle">Text Simplifier</h3>
+                            </div>
+
+                            <p data-i18n="editorSubtitle">
+                                Enter the text you want to simplify below.
+                            </p>
+
+                        </div>
+
+
+                        <span class="status-badge">
+                            <span></span>
+                            <span data-i18n="readyStatus">Ready to use</span>
+                        </span>
+
+                    </div>
+
+
+                    <div class="editor-grid">
+
+                        <!-- INPUT -->
+                        <div class="editor-panel input-panel">
+
+                            <div class="panel-header">
+
+                                <div class="panel-heading">
+                                    <span class="panel-number">01</span>
+                                    <h4 data-i18n="inputHeading">Original Text</h4>
+                                </div>
+
+                                <span class="language-label">ENGLISH</span>
+
+                            </div>
+
+
+                            <textarea
+                                id="inputText"
+                                maxlength="5000"
+                                placeholder="Paste or type your complex English text here..."
+                                data-placeholder="inputPlaceholder"
+                            ></textarea>
+
+
+                            <div class="input-footer">
+
+                                <span id="charCount">0 / 5000</span>
+
+                                <button class="text-button" id="clearBtn" data-i18n="clearBtn">
+                                    Clear text
+                                </button>
+
+                            </div>
+
+
+                            <button class="sample-button" id="sampleBtn">
+                                <span>✧</span>
+                                <span data-i18n="sampleBtn">Try a sample text</span>
+                            </button>
+
+                        </div>
+
+
+                        <!-- OUTPUT -->
+                        <div class="editor-panel output-panel">
+
+                            <div class="panel-header">
+
+                                <div class="panel-heading">
+                                    <span class="panel-number output-number">02</span>
+                                    <h4 data-i18n="outputHeading">Simplified Text</h4>
+                                </div>
+
+                                <span class="result-label">
+                                    <span>✦</span>
+                                    AI RESULT
+                                </span>
+
+                            </div>
+
+
+                            <div class="output-content" id="outputContent">
+
+                                <div class="empty-state" id="emptyState">
+
+                                    <div class="empty-icon">✧</div>
+
+                                    <h4 data-i18n="emptyTitle">
+                                        Your simplified text will appear here
+                                    </h4>
+
+                                    <p data-i18n="emptyDescription">
+                                        Enter your text and click the simplify button
+                                        to get an easier version.
+                                    </p>
+
+                                </div>
+
+                                <div class="result-text" id="resultText" hidden></div>
+
+                            </div>
+
+
+                            <div class="output-footer">
+
+                                <span data-i18n="resultFooter">
+                                    Your result will appear here
+                                </span>
+
+                                <button class="text-button" id="copyBtn" disabled>
+                                    <span>▢</span>
+                                    <span data-i18n="copyBtn">Copy result</span>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="action-area">
+
+                        <div class="privacy-note">
+                            <span>🔒</span>
+
+                            <span data-i18n="privacyNote">
+                                Your text is processed by the AI model.
+                            </span>
+                        </div>
+
+
+                        <button class="simplify-btn" id="simplifyBtn">
+                            <span>✦</span>
+                            <span data-i18n="simplifyBtn">Simplify Text</span>
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+
+
+                    <div class="compare-card" id="compareCard" hidden>
+                        <h4 data-i18n="cmpTitle">Original vs. Simplified</h4>
+                        <div class="compare-grid">
+                            <div>
+                                <span class="compare-tag" data-i18n="originalText">Original Text</span>
+                                <p id="cmpOriginal"></p>
+                                <div class="compare-stats" id="cmpOriginalStats"></div>
+                            </div>
+                            <div>
+                                <span class="compare-tag simple" data-i18n="simplifiedText">Simplified Text</span>
+                                <p id="cmpSimplified"></p>
+                                <div class="compare-stats" id="cmpSimplifiedStats"></div>
+                            </div>
+                        </div>
+                        <small class="compare-meta" id="cmpMeta"></small>
+                    </div>
+
+                    <div
+                        class="message-box"
+                        id="messageBox"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HOW IT WORKS -->
+            <section class="how-section" id="how-it-works">
+
+                <div class="section-heading">
+
+                    <span class="section-tag" data-i18n="howTag">
+                        HOW IT WORKS
+                    </span>
+
+                    <h2 data-i18n="howTitle">
+                        Simple Steps. <span>Clear Results.</span>
+                    </h2>
+
+                    <p data-i18n="howDescription">
+                        A straightforward process designed to make
+                        complex English easier to understand.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+                        <div class="step-icon blue-icon">01</div>
+                        <h3 data-i18n="step1Title">Enter Your Text</h3>
+                        <p data-i18n="step1Description">
+                            Paste or type the complex English text you want to simplify.
+                        </p>
+                    </div>
+
+
+                    <div class="step-card">
+                        <div class="step-icon purple-icon">02</div>
+                        <h3 data-i18n="step2Title">AI Processing</h3>
+                        <p data-i18n="step2Description">
+                            The language model processes the input and generates simpler text.
+                        </p>
+                    </div>
+
+
+                    <div class="step-card">
+                        <div class="step-icon green-icon">03</div>
+                        <h3 data-i18n="step3Title">Get Your Result</h3>
+                        <p data-i18n="step3Description">
+                            Read, compare, and copy the simplified version.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT -->
+            <section class="about-section" id="about">
+
+                <div class="about-content">
+
+                    <span class="section-tag" data-i18n="aboutTag">
+                        ABOUT THE PROJECT
+                    </span>
+
+                    <h2 data-i18n="aboutTitle">
+                        Making Knowledge
+                        <span>Accessible to Everyone.</span>
+                    </h2>
+
+                    <p data-i18n="aboutDescription">
+                        Text Simplification Assistant is an NLP-based project
+                        designed to help non-native English readers understand
+                        complex texts more easily. It uses a fine-tuned
+                        FLAN-T5 language model to generate simpler versions
+                        while aiming to preserve the original meaning.
+                    </p>
+
+
+                    <div class="about-points">
+
+                        <div>
+                            <span>✓</span>
+                            <p data-i18n="aboutPoint1">Natural Language Processing (NLP)</p>
+                        </div>
+
+                        <div>
+                            <span>✓</span>
+                            <p data-i18n="aboutPoint2">FLAN-T5 Sequence-to-Sequence Model</p>
+                        </div>
+
+                        <div>
+                            <span>✓</span>
+                            <p data-i18n="aboutPoint3">English Text Simplification</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-visual">
+
+                    <div class="about-symbol">Aa</div>
+
+                    <div class="about-caption">
+                        <span>✦</span>
+                        <strong data-i18n="aboutCaption">Language made easier.</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <a href="#" class="logo footer-logo">
+
+                <div class="logo-icon">
+                    <i class="logo-symbol">S</i>
+                </div>
+
+                <span>Simple<span class="logo-highlight">Text</span></span>
+
+            </a>
+
+
+            <p data-i18n="footerText">
+                Making complex English easier to understand.
+            </p>
+
+
+            <span class="copyright">
+                © 2026 SimpleText.
+                <span data-i18n="rights">All rights reserved.</span>
+            </span>
+
+        </footer>
+
+
+        <script src="js/script.js"></script>
+        <script src="js/login.js"></script>
+
+    </div><!-- /#siteContent -->
+
+</body>
+</html>
