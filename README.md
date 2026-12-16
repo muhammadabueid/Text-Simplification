@@ -1,119 +1,93 @@
-# SimpleText - Text Simplification Assistant
+# SimpleText - English Text Simplification
 
-SimpleText is a FastAPI web application for simplifying English text. It uses a Hugging Face FLAN-T5 sequence-to-sequence model and includes a preserved bilingual dark dashboard interface.
+SimpleText is a FastAPI application with a bilingual English/Arabic web interface. It simplifies English text with a fine-tuned `google/flan-t5-small` sequence-to-sequence model. Simplification can omit or change details; the output should be reviewed when factual precision matters.
 
-## Honest project status
+## Project status and provenance
 
-## Project Status
+- The final model files are in `backend/models/simplifier`; the model weights are tracked with Git LFS.
+- The project-owner-reported best checkpoint is `checkpoint-14691`, with validation loss `1.1878279447555542`. The owner also reports a SHA256 byte comparison against the final model weights. The checkpoint copy is not present in this checkout, so that comparison cannot be independently repeated here.
+- The project-owner-verified evaluation used 8,500 ordered test records and the model associated with `checkpoint-14691`. The raw report files are in `ai/reports/`.
+- The canonical 8,500-row Drive test file is now present at `ai/data/processed/test.csv`. Its ordered `source,target` pairs were validated against all records in `ai/reports/samples_test.csv`. The previous 8,455-row file is preserved as `ai/data/processed/test.csv.pre-sync-8455.bak`.
+- [ai/reports/EVALUATION_PROVENANCE.md](./ai/reports/EVALUATION_PROVENANCE.md) records the verified dataset synchronization and the remaining evaluation provenance limits.
 
-- The WikiLarge dataset was cleaned and preprocessed.
-- The FLAN-T5-small model was fine-tuned for English text simplification.
-- The trained model is included in `backend/models/simplifier`.
-- Model evaluation was performed on a separate test set containing 8,500 samples.
-- The project includes a bilingual English/Arabic web interface and a FastAPI backend.
-- The model weights are stored using Git LFS.
-## Windows 11 setup
+## Model and fine-tuning
 
-Open PowerShell in VS Code at the project root.
+The model architecture is `T5ForConditionalGeneration`, based on `google/flan-t5-small`. Recorded fine-tuning settings:
+
+| Setting | Value |
+|---|---:|
+| Epochs | 4 |
+| Learning rate | 5e-05 |
+| Per-device batch size | 8 |
+| Gradient accumulation steps | 2 |
+| Random seed | 42 |
+| Task prefix | `simplify: ` |
+| Maximum input tokens | 128 |
+| Maximum new tokens | 128 |
+| Beams | 4 |
+| No-repeat n-gram size | 3 |
+
+Training and inference code are in `ai/training/`, `ai/notebooks/`, and `backend/services/simplifier.py`. The selected checkpoint and validation loss above are project-owner-provided verification; the numbered checkpoint files are not included in this checkout.
+
+## Reported evaluation
+
+These are the values in `ai/reports/model_evaluation.json`; they are reported results, not a new evaluation run:
+
+| Metric | Value |
+|---|---:|
+| SARI | 49.17400553068085 |
+| BLEU | 42.3865543238891 |
+| ROUGE-1 | 0.6377142154421416 |
+| ROUGE-2 | 0.48654842210331534 |
+| ROUGE-L | 0.6050409973060871 |
+| ROUGE-Lsum | 0.6051427037003358 |
+| BERTScore Precision | 0.9309 |
+| BERTScore Recall | 0.9353 |
+| BERTScore F1 | 0.9329 |
+| Source Flesch Reading Ease | 47.32 |
+| Prediction Flesch Reading Ease | 53.35 |
+| Average source words | 22.70 |
+| Average prediction words | 17.12 |
+| Average word reduction | approximately 24.57% |
+
+Reported generation settings: `simplify: ` prefix, maximum input length 128, maximum new tokens 128, 4 beams, no-repeat n-gram size 3, and batch size 16. The exact BERTScore model and full evaluation runtime details are not recorded in the JSON; see the provenance note before treating every setting as independently reproduced.
+
+## Dataset and preprocessing
+
+The source workbook is `ai/data/WikiLarge_Cleaned_Organized.xlsx`. `ai/preprocessing/prepare_data.py` normalizes source/target text, filters records, and writes train/validation/test CSVs plus a report. Historical project reports disagree on the test split size (8,500 vs. 8,455). The current local test file is the validated 8,500-row Drive copy; the former 8,455-row file remains in the `.pre-sync-8455.bak` backup.
+
+Before any future replacement, make a separate backup and validate the `source,target` headers, row count, missing values, and ordered equality against the verified evaluation samples. Do not run preprocessing as a way to recreate the canonical test split.
+
+## Requirements and Windows setup
+
+Use Python 3.11 and PowerShell at the project root:
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r ai\requirements-train.txt
-copy .env.example .env
+Copy-Item .env.example .env
 ```
 
-If PowerShell blocks activation:
+`ai/requirements-train.txt` includes `backend/requirements.txt` and the training/evaluation dependencies. The frontend is static HTML/CSS/JavaScript and has no separate package-manager build.
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
+The model weights are tracked with Git LFS. For a fresh clone, install Git LFS before cloning and run `git lfs pull` if the model files are not hydrated.
 
-## Prepare the real dataset
+## Run the application
 
-```powershell
-python ai\preprocessing\prepare_data.py
-```
-
-This reads `ai/data/WikiLarge_Cleaned_Organized.xlsx`, detects the source/target columns, normalizes text, removes corrupted/conflicting records, creates source-grouped train/validation/test CSV files in `ai/data/processed`, and writes `reports/data_report.json`.
-
-## Google Colab GPU training
-
-1. Upload `WikiLarge_Cleaned_Organized.xlsx` to:
-   `MyDrive/Text-Simplification/ai/data/WikiLarge_Cleaned_Organized.xlsx`
-2. Upload or open `ai/notebooks/train_text_simplification_colab_FIXED.ipynb` or `ai/notebooks/train_text_simplification_colab.ipynb` in Google Colab.
-3. Set Runtime > Change runtime type > T4 GPU.
-4. Run all cells.
-5. The notebook uses `google/flan-t5-small` by default for T4 practicality. It saves checkpoints to Drive and exports the final model to:
-   `MyDrive/Text-Simplification/backend/models/simplifier`
-6. It also exports `model_evaluation.json` to Drive.
-
-Checkpoints are resumed automatically when `simplifier_ckpt/checkpoint-*` exists.
-
-No full model training should be run on the local CPU machine.
-
-## Local training
-
-Only use this after data preparation and only when suitable local GPU resources are available:
-
-```powershell
-python ai\training\train.py --model google/flan-t5-small --epochs 3 --batch 8
-```
-
-The output is written to `backend/models/simplifier`. Test data is never passed to training or used for model selection.
-
-## Install a trained model
-
-## Model Files
-
-The fine-tuned FLAN-T5-small model is included in:
-
-```text
-backend/models/simplifier/
-```
-
-The model weights are tracked using Git LFS.
-
-Make sure Git LFS is installed before cloning the repository:
-
-```powershell
-git lfs install
-git clone <repository-url>
-```
-
-If the model files are not downloaded automatically, run:
-
-```powershell
-git lfs pull
-```
-
-You can change the model location using `MODEL_DIR` in `.env`.
-## Optional baseline testing
-
-This downloads an un-fine-tuned baseline and is clearly labeled as such:
-
-```text
-ALLOW_BASELINE_MODEL=true
-BASELINE_MODEL=google/flan-t5-base
-```
-
-Do not present baseline output as fine-tuned model quality.
-
-## Start the application
+The backend defaults to `backend/models/simplifier`; `MODEL_DIR` can override this in `.env`. The service loads both the tokenizer and model from the selected directory. The frontend uses same-origin requests when served by FastAPI.
 
 ```powershell
 uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
-
-Open:
 
 - UI: http://127.0.0.1:8000
 - API docs: http://127.0.0.1:8000/docs
 - Health: http://127.0.0.1:8000/health
 - Model info: http://127.0.0.1:8000/api/model-info
 
-## API
+Example requests:
 
 ```json
 POST /api/simplify
@@ -125,26 +99,11 @@ POST /api/analyze
 {"text":"This is an example sentence."}
 ```
 
-Empty text and text above `MAX_INPUT_CHARS` are rejected with HTTP 422. If the model files are missing or the model cannot be loaded, the API returns HTTP 503.
+Empty input and input longer than `MAX_INPUT_CHARS` are rejected with HTTP 422. If the fine-tuned model cannot load and baseline use is disabled, simplification returns HTTP 503. The optional baseline (`ALLOW_BASELINE_MODEL=true`, `BASELINE_MODEL=google/flan-t5-base`) is not the fine-tuned model and must not be presented as its result.
 
-## Evaluate
+## Evaluation tooling
 
-After a model is available:
-
-```powershell
-python -m ai.evaluation.evaluate_model --model google/flan-t5-base --limit 500
-python -m ai.evaluation.evaluate_model --model backend\models\simplifier --limit 500
-```
-
-The script evaluates the held-out test split using SARI, BLEU, ROUGE, readability, sentence-length reduction, and optional BERTScore. SARI is the primary metric. Add `--bertscore` only when the environment can support it.
-
-Results:
-
-- `reports/model_evaluation.json`
-- `reports/eval_<model>.json`
-- `reports/samples_<model>.csv`
-
-Metric values and examples are written only from real model output.
+`ai/evaluation/evaluate_model.py` evaluates the local processed test split. Its default batch size is 16; BERTScore is optional and its current implementation records F1 only. Its output location/schema does not fully match the preserved evaluation artifacts, so running it is not a reproduction of the reported result without resolving those differences. No full evaluation was run during this finalization.
 
 ## Tests
 
@@ -152,14 +111,11 @@ Metric values and examples are written only from real model output.
 python -m pytest -q
 ```
 
-Mocked API tests test the HTTP contract and do not claim model quality. `tests/test_model_real.py` skips unless a fine-tuned or explicitly enabled baseline model is available.
+The real-model smoke test performs a short local inference if model dependencies and weights are available. The API contract tests use a fake engine and do not measure model quality.
 
-## Environment settings
+## Limitations and future work
 
-See `.env.example`:
-
-- `MODEL_DIR`
-- `ALLOW_BASELINE_MODEL`
-- `BASELINE_MODEL`
-- `MAX_INPUT_CHARS`
-- `CORS_ORIGINS`
+- Archive the numbered checkpoint copies with hashes alongside the evaluation artifacts; the synchronized test split and its pre-sync backup are now present locally.
+- The BERTScore model/version and evaluation runtime metadata should be recorded in a future reproducible evaluation.
+- The checked-in requirements pin Transformers 4.41.2, while the model config records 4.57.1. The local test environment used Transformers 5.26.0; clean-install compatibility with the pinned version has not been tested.
+- Automatic metrics and a small set of examples do not prove that every simplification preserves meaning. Human review and explicitly documented baselines would be needed for broader quality claims.

@@ -1,0 +1,124 @@
+{
+  "model": "/content/drive/MyDrive/Text-Simplification/Text-Simplification/backend/models/simplifier",
+  "base_model": "google/flan-t5-small",
+  "test_rows": 8500,
+  "SARI": 49.17400553068085,
+  "BLEU": 42.3865543238891,
+  "ROUGE": {
+    "rouge1": 0.6377142154421416,
+    "rouge2": 0.48654842210331534,
+    "rougeL": 0.6050409973060871,
+    "rougeLsum": 0.6051427037003358
+  },
+  "flesch_source_mean": 47.32,
+  "flesch_prediction_mean": 53.35,
+  "mean_source_words": 22.7,
+  "mean_prediction_words": 17.12,
+  "examples": [
+    {
+      "original": "Sea surface temperature (SST) is the water temperature close to the surface.",
+      "reference": "Sea surface temperature (SST) is the water temperature at the surface.",
+      "prediction": "Sea surface temperature is the water temperature close to the surface."
+    },
+    {
+      "original": "Some PDAs also have a USB port, mainly for USB flash drives.",
+      "reference": "USB flash drives can be used to add more memory.",
+      "prediction": "Some PDAs have a USB port, mainly for USB flash drives."
+    },
+    {
+      "original": "His season also included two pole positions, three fastest laps and two lap records, helping him to sixth in the championship.",
+      "reference": "His season also included two pole positions, three fastest laps and two lap records.",
+      "prediction": "His season also included two pole positions, three fastest laps and two lap records."
+    },
+    {
+      "original": "'' Machine and I '' (The Queen and I Remix) (featuring Keith Buckley of Every Time I Die) & ndash; 4:22",
+      "reference": "1st Period: '' The Queen and I '' & ndash; 3:15",
+      "prediction": "Machine and I (The Queen and I Remix) &ndash; 4:22"
+    },
+    {
+      "original": "In a large open-air theater, like the Theatre of Dionysus in Athens, the classical masks were able to bring the characters ' face closer to the audience, especially since they had intensely exaggerated facial features and expressions.",
+      "reference": "In a large open-air theater, like the Theatre of Dionysus in Athens, the masks brought the characters ' face closer to the audience, as they had exaggerated features and expressions.",
+      "prediction": "In a large open-air theater, like the Theatre of Dionysus in Athens, the classical masks were able to bring the characters ' face closer to the audience."
+    },
+    {
+      "original": "General description The earliest version of the CRT was invented by the German physicist Ferdinand Braun in 1897 and is also known as the ` Braun tube '.",
+      "reference": "The cathode ray tube or CRT was invented by Karl Ferdinand Braun.",
+      "prediction": "The earliest version of the CRT was invented by the German physicist Ferdinand Braun in 1897."
+    },
+    {
+      "original": "Concept and creation According to Rowling, the idea for both the Harry Potter books and its eponymous protagonist came while waiting for a delayed train from Manchester to London in 1990.",
+      "reference": "Rowling said that the idea for the Harry Potter character came to her while waiting for a train in 1990.",
+      "prediction": "According to Rowling, the idea for both the Harry Potter books and its protagonist came while waiting for a delayed train from Manchester to London in 1990."
+    },
+    {
+      "original": "January 24 A sudden heavy snowfall hits Algeria.",
+      "reference": "Sudden heavy snowfall in Algeria.",
+      "prediction": "January 24 - Heavy snowfall hits Algeria."
+    },
+    {
+      "original": "Jackson County is a county located in the U.S. state of Florida.",
+      "reference": "Jackson County is a county in the U.S. state of Florida.",
+      "prediction": "Jackson County is a county in the U.S. state of Florida."
+    },
+    {
+      "original": "The Grammy Award for Best Alternative Music Album has been awarded since 1991.",
+      "reference": "It has been awarded since 1991.",
+      "prediction": "The Grammy Award for Best Alternative Music Album has been awarded since 1991."
+    },
+    {
+      "original": "M. leprae is an aerobic rod-shaped (bacillus) surrounded by the characteristic waxy coating unique to mycobacteria.",
+      "reference": "M. leprae is a gram-positive, aerobic rod surrounded by the characteristic waxy coating unique to Mycobacteria.",
+      "prediction": "M. leprae is an aerobic rod-shaped (bacillus) surrounded by the characteristic waxy coating of mycobacteria."
+    },
+    {
+      "original": "He is the principal owner of the Boston Red Sox and co-owner of Roush Fenway Racing.",
+      "reference": "He is one of the 50 wealthiest people in Boston",
+      "prediction": "He is the owner of the Boston Red Sox and co-owner of Roush Fenway Racing."
+    },
+    {
+      "original": "For Stowe, blood relations rather than paternalistic relations between masters and slaves formed the basis of families.",
+      "reference": "For Stowe, blood relations made families, not paternal relations between masters and slaves.",
+      "prediction": "For Stowe, blood relations rather than paternalistic relations between masters and slaves formed the basis of families."
+    },
+    {
+      "original": "The Fulda () is a river in Hesse, Germany.",
+      "reference": "The Fulda is a river in Hesse, Germany.",
+      "prediction": "Fulda is a river in Germany."
+    },
+    {
+      "original": "It is the only member of the monotypic genus Bubulcus, although some authorities regard its two subspecies as full species, the Western Cattle Egret and the Eastern Cattle Egret.",
+      "reference": "It is the only member of the genus Bubulcus, with two subspecies, the Western Cattle Egret and the Eastern Cattle Egret.",
+      "prediction": "It is the only member of the monotypic genus Bubulcus."
+    },
+    {
+      "original": "September 16 & ndash; Elizabeth de Clare, English noblewoman (d. 1360)",
+      "reference": "September 16 - Elizabeth de Clare, English noblewoman (died 1360)",
+      "prediction": "September 16 - Elizabeth de Clare, English noblewoman (died 1360)"
+    },
+    {
+      "original": "Kuala Lumpur is the seat of the Parliament of Malaysia.",
+      "reference": "Kuala Lumpur is the capital city of Malaysia.",
+      "prediction": "Kuala Lumpur is the seat of the Parliament of Malaysia."
+    },
+    {
+      "original": "In March 2007 the UN mission accused Sudan's government of orchestrating and taking part in '' gross violations '' in Darfur and called for urgent international action to protect civilians there.",
+      "reference": "In March 2007 the UN mission accused Sudan's government of '' gross violations '' in Darfur and called for urgent international action to protect civilians there.",
+      "prediction": "In March 2007 the UN mission accused Sudan's government of orchestrating and taking part in gross violations in Darfur and called for urgent international action to protect civilians there."
+    },
+    {
+      "original": "There is no known preventive measure against type 1 diabetes, which causes approximately 10% of diabetes mellitus cases in North America and Europe.",
+      "reference": "About 1 out of every 10 people with diabetes have Type 1 Diabetes.",
+      "prediction": "It causes about 10% of diabetes mellitus cases in North America and Europe."
+    },
+    {
+      "original": "Millionaires is a pop-electronic group consisting three girls from Los Angeles, California.",
+      "reference": "Millionaires is an American electronic trio from Los Angeles, California.",
+      "prediction": "Millionaires is a pop-electronic group from Los Angeles, California."
+    }
+  ],
+  "BERTScore": {
+    "Precision": 0.9309,
+    "Recall": 0.9353,
+    "F1": 0.9329
+  }
+}
