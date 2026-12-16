@@ -1,5 +1,4 @@
 import hashlib
-import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,62 +27,32 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def hydrate_lfs_weights() -> None:
-    try:
-        result = subprocess.run(
-            [
-                "git",
-                "lfs",
-                "pull",
-                "--include=backend/models/simplifier/model.safetensors",
-            ],
-            cwd=ROOT,
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-    except FileNotFoundError as exc:
-        raise SystemExit(
-            "Git LFS is unavailable in the build environment; cannot hydrate model weights."
-        ) from exc
-    except subprocess.CalledProcessError as exc:
-        details = (exc.stdout or "") + (exc.stderr or "")
-        raise SystemExit(f"Git LFS could not hydrate model weights:\n{details}") from exc
-
-    if result.stdout.strip():
-        print(result.stdout.strip())
-
-
 def verify_model() -> None:
     missing = [
         name
         for name in MODEL_FILES
-        if name != WEIGHTS.name and not (MODEL_DIR / name).is_file()
+        if not (MODEL_DIR / name).is_file()
     ]
     if missing:
+        if WEIGHTS.name in missing:
+            raise SystemExit(
+                f"Model weights are missing at {WEIGHTS}. "
+                "Enable Git LFS checkout in Vercel so the actual model file is present."
+            )
         raise SystemExit(f"Required model files are missing: {', '.join(missing)}")
 
-    if not WEIGHTS.is_file():
-        hydrate_lfs_weights()
-    if not WEIGHTS.is_file():
-        raise SystemExit("Model weights are missing after Git LFS hydration.")
-
     actual_size = WEIGHTS.stat().st_size
-    actual_hash = sha256_file(WEIGHTS)
-    if actual_size != EXPECTED_SIZE or actual_hash != EXPECTED_SHA256:
-        hydrate_lfs_weights()
-        if not WEIGHTS.is_file():
-            raise SystemExit("Model weights are missing after Git LFS hydration.")
-        actual_size = WEIGHTS.stat().st_size
-        actual_hash = sha256_file(WEIGHTS)
-
     if actual_size != EXPECTED_SIZE:
         raise SystemExit(
-            f"Model weights have size {actual_size}; expected {EXPECTED_SIZE} bytes."
+            f"Model weights have size {actual_size}; expected {EXPECTED_SIZE} bytes. "
+            "The file may be an unhydrated Git LFS pointer; enable Git LFS checkout in Vercel."
         )
+
+    actual_hash = sha256_file(WEIGHTS)
     if actual_hash != EXPECTED_SHA256:
         raise SystemExit(
-            f"Model weights SHA256 is {actual_hash}; expected {EXPECTED_SHA256}."
+            f"Model weights SHA256 is {actual_hash}; expected {EXPECTED_SHA256}. "
+            "Confirm Vercel's Git LFS checkout supplied the expected model."
         )
 
     print(
