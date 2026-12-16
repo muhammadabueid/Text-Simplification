@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "fluid": true,
+  "functions": {
+    "backend/main.py": {
+      "maxDuration": 300,
+      "includeFiles": "backend/models/simplifier/**",
+      "excludeFiles": "{ai/**,reports/**,tests/**,.vscode/**,.pytest_cache/**,.venv/**}"
+    }
+  }
+}
