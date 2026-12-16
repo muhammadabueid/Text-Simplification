@@ -61,7 +61,7 @@ const translations = {
         emptyDescription: "Enter your text and click the simplify button to get an easier version.",
         resultFooter: "Your result will appear here",
         copyBtn: "Copy result",
-        privacyNote: "Your text is processed by the AI model.",
+        privacyNote: "In this static deployment, your text is not sent to an AI service.",
         simplifyBtn: "Simplify Text",
 
         /* How it works */
@@ -90,7 +90,7 @@ const translations = {
 
         /* Messages */
         emptyInput: "Please enter some English text first.",
-        backendMessage: "The backend could not provide a simplification result.",
+        aiUnavailable: "AI simplification is temporarily unavailable on this static website. Your text has not been processed.",
         copied: "Result copied successfully!",
         copyFailed: "Unable to copy the result.",
         sampleText: "The implementation of innovative educational methodologies facilitates substantial improvements in students' comprehension and academic performance.",
@@ -152,7 +152,7 @@ const translations = {
         emptyDescription: "أدخل النص واضغط على زر التبسيط للحصول على نسخة أسهل.",
         resultFooter: "ستظهر النتيجة هنا",
         copyBtn: "نسخ النتيجة",
-        privacyNote: "تتم معالجة النص بواسطة نموذج الذكاء الاصطناعي.",
+        privacyNote: "في هذا الموقع الثابت، لا يتم إرسال نصك إلى خدمة ذكاء اصطناعي.",
         simplifyBtn: "تبسيط النص",
 
         /* How it works */
@@ -181,7 +181,7 @@ const translations = {
 
         /* Messages */
         emptyInput: "من فضلك أدخل نصًا باللغة الإنجليزية أولًا.",
-        backendMessage: "تعذر على الخادم إرجاع نتيجة تبسيط.",
+        aiUnavailable: "خدمة تبسيط النصوص بالذكاء الاصطناعي غير متاحة مؤقتًا على هذا الموقع الثابت. لم تتم معالجة نصك.",
         copied: "تم نسخ النتيجة بنجاح!",
         copyFailed: "تعذر نسخ النتيجة.",
         sampleText: "The implementation of innovative educational methodologies facilitates substantial improvements in students' comprehension and academic performance.",
@@ -513,98 +513,21 @@ if (sampleBtn) {
 
 
 /* =========================================
-   SIMPLIFY BUTTON  (real backend call: POST /api/simplify)
+   SIMPLIFY BUTTON (AI service unavailable in this static deployment)
 ========================================= */
 
-/* Same-origin by default (backend serves this UI). Override with window.API_BASE for a separate dev server. */
-const API_BASE = window.API_BASE || "";
-
-Object.assign(translations.en, {
-    cmpTitle: "Original vs. Simplified",
-    simplifying: "Simplifying...",
-    serverError: "Could not reach the server. Make sure the backend is running.",
-    readingEase: "Reading ease",
-    words: "words",
-    avgSentence: "avg sentence",
-    modelLabel: "Model"
-});
-Object.assign(translations.ar, {
-    cmpTitle: "النص الأصلي مقابل المبسط",
-    simplifying: "جارٍ التبسيط...",
-    serverError: "تعذر الاتصال بالخادم. تأكد من تشغيل الـ Backend.",
-    readingEase: "سهولة القراءة",
-    words: "كلمة",
-    avgSentence: "متوسط الجملة",
-    modelLabel: "النموذج"
-});
-
-const compareCard = document.getElementById("compareCard");
-let isSimplifying = false;
-
-function statsLine(r) {
-    const t = translations[currentLanguage];
-    return `${t.readingEase}: ${r.flesch_reading_ease} (${r.level}) · ${r.words} ${t.words} · ${t.avgSentence}: ${r.avg_sentence_length}`;
-}
-
-function renderResult(data) {
-    resultText.textContent = data.simplified;
-    resultText.hidden = false;
-    emptyState.hidden = true;
-    copyBtn.disabled = false;
-
-    document.getElementById("cmpOriginal").textContent = data.original;
-    document.getElementById("cmpSimplified").textContent = data.simplified;
-    document.getElementById("cmpOriginalStats").textContent = statsLine(data.original_readability);
-    document.getElementById("cmpSimplifiedStats").textContent = statsLine(data.simplified_readability);
-    document.getElementById("cmpMeta").textContent =
-        `${translations[currentLanguage].modelLabel}: ${data.model} · ${data.latency_ms} ms`;
-    compareCard.hidden = false;
-}
-
-function setLoading(on) {
-    isSimplifying = on;
-    simplifyBtn.disabled = on;
-    simplifyBtn.style.opacity = on ? "0.7" : "";
-    simplifyBtn.querySelector("[data-i18n='simplifyBtn']").textContent =
-        translations[currentLanguage][on ? "simplifying" : "simplifyBtn"];
-    if (on) {
-        emptyState.hidden = true;
-        resultText.hidden = false;
-        resultText.innerHTML = '<span class="loading-dots" aria-label="loading"><i></i><i></i><i></i></span>';
-        compareCard.hidden = true;
-    }
-}
-
 if (simplifyBtn) {
-    simplifyBtn.addEventListener("click", async () => {
-        if (!inputText || isSimplifying) return;
+    simplifyBtn.addEventListener("click", () => {
+        if (!inputText) return;
 
-        const text = inputText.value.trim();
-        if (!text) {
+        if (!inputText.value.trim()) {
             showMessage(translations[currentLanguage].emptyInput);
             inputText.focus();
             return;
         }
 
-        hideMessage();
-        setLoading(true);
-
-        try {
-            const res = await fetch(`${API_BASE}/api/simplify`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ text })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
-            renderResult(data);
-        } catch (err) {
-            clearResult();
-            const network = err instanceof TypeError;
-            showMessage(network ? translations[currentLanguage].serverError : err.message);
-        } finally {
-            setLoading(false);
-        }
+        clearResult();
+        showMessage(translations[currentLanguage].aiUnavailable);
     });
 }
 
